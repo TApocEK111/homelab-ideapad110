@@ -15,8 +15,8 @@ tls://dns9.quad9.net
 149.112.112.11
 
 # Other:
-Redirect ports 53 -> 5353 via ufw (iptables) before.rules. Adguard is a rootless container.
-Change DNS server for this machine to 127.0.0.1:5353
+Redirect ports 53 -> 5300 via ufw (iptables) before.rules. Adguard is a rootless container.
+Change DNS server for this machine to 127.0.0.1:5300
 Disabled dns stub listener of systemd-resolved in /etc/systemd/resolved.service.d/adguardhome.conf.
 
 # Admin UI (behind Caddy):
