@@ -1,0 +1,7 @@
+assistant.tapocek.duckdns.org {
+    import tls_duckdns {env.DUCKDNS_API_TOKEN}
+    import proxy_common assistant.tapocek.duckdns.org
+
+    reverse_proxy host.containers.internal:8123 {
+    }
+}

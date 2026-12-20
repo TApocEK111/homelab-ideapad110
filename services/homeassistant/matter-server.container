@@ -1,0 +1,19 @@
+[Unit]
+Description=Matter Controller Server
+After=network-online.target
+Wants=network-online.target
+
+[Container]
+Image=ghcr.io/matter-js/matterjs-server:stable
+AutoUpdate=registry
+Network=host
+UserNS=keep-id
+Volume=/srv/matter-server:/data:Z
+Exec=--storage-path /data --primary-interface enp2s0
+
+[Service]
+Restart=always
+TimeoutStartSec=300
+
+[Install]
+WantedBy=default.target

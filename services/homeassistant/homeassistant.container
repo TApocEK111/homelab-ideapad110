@@ -1,0 +1,22 @@
+[Unit]
+Description=Home Assistant Core
+After=network-online.target matter-server.service
+Wants=network-online.target
+
+[Container]
+Image=ghcr.io/home-assistant/home-assistant:stable
+AutoUpdate=registry
+Network=host
+Environment=TZ=Europe/Moscow
+Volume=/srv/homeassistant:/config
+Volume=/etc/localtime:/etc/localtime:ro
+Volume=/run/dbus:/run/dbus:ro
+StopTimeout=60
+PodmanArgs=--privileged
+
+[Service]
+Restart=always
+TimeoutStartSec=3600
+
+[Install]
+WantedBy=default.target

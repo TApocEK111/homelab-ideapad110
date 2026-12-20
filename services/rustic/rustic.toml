@@ -105,3 +105,11 @@ label = "navidrome"
 sources = [
     "/srv/navidrome"
 ]
+
+[[backup.snapshots]]
+name = "homeassistant"
+label = "homeassistant"
+sources = [
+    "/srv/homeassistant",
+    "/srv/matter-server"
+]

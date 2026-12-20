@@ -1,0 +1,8 @@
+http:
+  use_x_forwarded_for: true
+  trusted_proxies:
+    - 192.168.0.200
+    - 127.0.0.1
+    - ::1
+    - 10.88.0.0/16   # Default Podman bridge subnet
+    - 10.89.0.0/24   # homelab-network
